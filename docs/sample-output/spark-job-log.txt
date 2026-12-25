@@ -1,0 +1,21 @@
+2026-12-25 04:34:51,248 INFO pipeline: config: kafka=kafka:9092 raw=clickstream.raw valid=clickstream.valid window=5 minutes watermark=10 minutes trigger=15 seconds
+2026-12-25 04:34:52,508 INFO pipeline: query started: validate_raw
+2026-12-25 04:34:52,754 INFO pipeline: query started: aggregate_5m
+2026-12-25 04:35:50,401 INFO pipeline: validate batch=1 total=450 good=428 bad=22 gx_ms=2630 batch_ms=5322
+2026-12-25 04:36:01,738 INFO pipeline: aggregate batch=1 upserted_windows=22
+2026-12-25 04:36:03,699 INFO pipeline: validate batch=2 total=1500 good=1432 bad=68 gx_ms=2086 batch_ms=3637
+2026-12-25 04:36:16,481 INFO pipeline: aggregate batch=2 upserted_windows=31
+2026-12-25 04:36:18,108 INFO pipeline: validate batch=3 total=1501 good=1430 bad=71 gx_ms=1678 batch_ms=3057
+2026-12-25 04:36:31,465 INFO pipeline: aggregate batch=3 upserted_windows=17
+2026-12-25 04:36:33,320 INFO pipeline: validate batch=4 total=1501 good=1428 bad=73 gx_ms=1923 batch_ms=3261
+2026-12-25 04:36:46,448 INFO pipeline: aggregate batch=4 upserted_windows=16
+2026-12-25 04:36:47,812 INFO pipeline: validate batch=5 total=1497 good=1416 bad=81 gx_ms=1464 batch_ms=2754
+2026-12-25 04:37:01,338 INFO pipeline: aggregate batch=5 upserted_windows=13
+2026-12-25 04:37:02,577 INFO pipeline: validate batch=6 total=1504 good=1444 bad=60 gx_ms=1325 batch_ms=2529
+2026-12-25 04:37:16,338 INFO pipeline: aggregate batch=6 upserted_windows=14
+2026-12-25 04:37:17,441 INFO pipeline: validate batch=7 total=1496 good=1417 bad=79 gx_ms=1270 batch_ms=2397
+2026-12-25 04:37:31,421 INFO pipeline: aggregate batch=7 upserted_windows=14
+2026-12-25 04:37:32,438 INFO pipeline: validate batch=8 total=1503 good=1427 bad=76 gx_ms=1170 batch_ms=2379
+2026-12-25 04:37:46,827 INFO pipeline: aggregate batch=8 upserted_windows=15
+2026-12-25 04:37:48,350 INFO pipeline: validate batch=9 total=1048 good=991 bad=57 gx_ms=1617 batch_ms=3295
+2026-12-25 04:38:01,377 INFO pipeline: aggregate batch=9 upserted_windows=13

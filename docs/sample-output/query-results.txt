@@ -1,0 +1,59 @@
+== Row counts ==
+   table_name    | count 
+-----------------+-------
+ events          | 11413
+ bad_records     |   587
+ event_counts_5m |    36
+ batch_audit     |     9
+(4 rows)
+
+== Validation totals (stage 1, from batch_audit) ==
+ batches | total | good  | bad | bad_pct | avg_gx_ms 
+---------+-------+-------+-----+---------+-----------
+       9 | 12000 | 11413 | 587 |    4.89 |      1685
+(1 row)
+
+== Top failure reasons ==
+                                              failure_reasons                                              | n  
+-----------------------------------------------------------------------------------------------------------+----
+ event_type is null                                                                                        | 73
+ event_type not in allowed set                                                                             | 68
+ user_id is null                                                                                           | 67
+ duration_ms outside [0, 3.6e+06]                                                                          | 66
+ event_id is null; user_id is null; session_id is null; event_type is null; page is null; event_ts is null | 66
+ user_id outside [1, 1e+07]                                                                                | 65
+ event_ts is null                                                                                          | 61
+ session_id is null                                                                                        | 61
+ price outside [0, 100000]                                                                                 | 60
+(9 rows)
+
+== Latest 5-minute windows ==
+   window_start   |    event_type    | event_count | unique_users |  revenue  | avg_ms 
+------------------+------------------+-------------+--------------+-----------+--------
+ 2026-12-25 04:35 | page_view        |        5482 |          494 |           |  60252
+ 2026-12-25 04:35 | click            |        2648 |          489 |           |  59555
+ 2026-12-25 04:35 | add_to_cart      |        1043 |          442 | 210737.52 |  60098
+ 2026-12-25 04:35 | checkout         |         645 |          341 |           |  60884
+ 2026-12-25 04:35 | purchase         |         577 |          353 | 120597.55 |  60255
+ 2026-12-25 04:35 | remove_from_cart |         415 |          270 |  82553.15 |  60069
+ 2026-12-25 04:30 | page_view        |          48 |           46 |           |  63640
+ 2026-12-25 04:30 | click            |          32 |           32 |           |  58399
+ 2026-12-25 04:30 | checkout         |          10 |           10 |           |  65741
+ 2026-12-25 04:30 | add_to_cart      |           8 |            8 |   1440.41 |  62479
+ 2026-12-25 04:30 | remove_from_cart |           6 |            6 |   1022.91 |  58982
+ 2026-12-25 04:30 | purchase         |           4 |            4 |    621.73 |  55105
+ 2026-12-25 04:25 | page_view        |          52 |           53 |           |  49573
+ 2026-12-25 04:25 | click            |          23 |           20 |           |  68595
+ 2026-12-25 04:25 | add_to_cart      |           9 |            9 |   1722.86 |  38603
+ 2026-12-25 04:25 | purchase         |           7 |            7 |   1836.68 |  64823
+ 2026-12-25 04:25 | remove_from_cart |           6 |            6 |   1495.31 |  34276
+ 2026-12-25 04:25 | checkout         |           6 |            6 |           | 101531
+(18 rows)
+
+== Aggregation stage: rows dropped by watermark ==
+  query_name  | batches | input_rows | dropped_by_watermark 
+--------------+---------+------------+----------------------
+ aggregate_5m |      11 |      11413 |                  115
+ validate_raw |      10 |      12000 |                    0
+(2 rows)
+

@@ -1,0 +1,32 @@
+producing to clickstream.raw @ kafka:9092: events=12000 rate=100.0/s bad=0.05 late=0.05
+  sent 1000
+  sent 2000
+  sent 3000
+  sent 4000
+  sent 5000
+  sent 6000
+  sent 7000
+  sent 8000
+  sent 9000
+  sent 10000
+  sent 11000
+  sent 12000
+{
+  "sent": 12000,
+  "bad": 587,
+  "late": 647,
+  "late_gt_10min": 444,
+  "delivery_errors": 0,
+  "elapsed_s": 120.0,
+  "bad_by_kind": {
+    "invalid_event_type": 68,
+    "malformed_json": 66,
+    "negative_duration": 66,
+    "negative_price": 60,
+    "non_positive_user_id": 65,
+    "null_event_type": 73,
+    "null_session_id": 61,
+    "null_user_id": 67,
+    "unparseable_ts": 61
+  }
+}
