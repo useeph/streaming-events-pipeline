@@ -14,6 +14,7 @@ from dataclasses import dataclass, field
 
 import great_expectations as gx
 import great_expectations.expectations as gxe
+from great_expectations.data_context.types.base import ProgressBarsConfig
 
 ROW_ID = "_row_id"
 VALID_EVENT_TYPES = ["page_view", "click", "add_to_cart", "remove_from_cart", "checkout", "purchase"]
@@ -34,6 +35,10 @@ def build_expectations() -> list:
     ]
 
 
+def _num(v):
+    return f"{v:g}" if isinstance(v, (int, float)) else v
+
+
 def describe(exp_cfg: dict) -> str:
     """Short reason string, e.g. ``event_type not in set`` or ``price between [0, 100000]``."""
     etype = exp_cfg["type"]
@@ -44,7 +49,7 @@ def describe(exp_cfg: dict) -> str:
     if etype == "expect_column_values_to_be_in_set":
         return f"{col} not in allowed set"
     if etype == "expect_column_values_to_be_between":
-        return f"{col} outside [{kw.get('min_value')}, {kw.get('max_value')}]"
+        return f"{col} outside [{_num(kw.get('min_value'))}, {_num(kw.get('max_value'))}]"
     return f"{etype}({col})"
 
 
@@ -61,6 +66,8 @@ class MicroBatchValidator:
 
     def __init__(self) -> None:
         self.context = gx.get_context(mode="ephemeral")
+        # tqdm bars per micro-batch would flood the streaming logs
+        self.context.variables.progress_bars = ProgressBarsConfig(globally=False)
         ds = self.context.data_sources.add_spark(name="kafka_stream")
         asset = ds.add_dataframe_asset(name="clickstream_microbatch")
         self.batch_definition = asset.add_batch_definition_whole_dataframe("microbatch")

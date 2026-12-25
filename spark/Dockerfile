@@ -18,7 +18,8 @@ RUN pip install --no-cache-dir -r /tmp/requirements.txt
 
 ENV PYTHONPATH=/opt/spark/python:/opt/spark/python/lib/py4j-0.10.9.9-src.zip \
     GX_ANALYTICS_ENABLED=false \
-    PYSPARK_PYTHON=python3 \n    HOME=/opt/app
+    PYSPARK_PYTHON=python3 \
+    HOME=/opt/app
 
 RUN mkdir -p /opt/app/checkpoints && chown -R spark:spark /opt/app
 COPY --chown=spark:spark job/ /opt/app/job/
