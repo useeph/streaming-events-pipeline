@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+*.log
+data/
+checkpoints/
+spark-warehouse/
+metastore_db/
+.idea/
+.vscode/
